@@ -1,35 +1,56 @@
 # Media Folders Lite
 
-Media Folders Lite is a simple solution that gives WordPress the ability to create a real custom upload path for your attachments. Also in WP Media Library you can filter them by folders.
+Upload files to real folders inside `wp-content/uploads` and filter the WordPress Media Library by folder.
 
-## Why?
+| | |
+|---|---|
+| WordPress plugin | [wordpress.org/plugins/media-folders-lite](https://wordpress.org/plugins/media-folders-lite/) |
+| Version | 1.1.0 |
+| Requires WordPress | 6.0 or later (tested up to 7.2) |
+| Requires PHP | 8.0 or later |
+| License | GPLv3 |
 
-Because the default WordPress media file paths are not very good. You can opt for year and month folders which may seem useful if you are reusing content but affect SEO. The other option is to put all the files in a folder that doesn't scale when you start to have a lot of files.
+## Why
 
-Too many files in a folder can cause performance issues on file systems like EXT4. If all your files are in the same folder, you will also run into file name conflicts.
+Most media folder plugins organize your files only inside the WordPress dashboard: the folders are stored in the database and the files on the server stay where they were. Media Folders Lite does the opposite. It saves each upload in a real folder of your choice inside `wp-content/uploads`, so your files are organized on the server too.
 
-## Media Folders Lite - Features
+That makes them easy to find when you browse your site over FTP or your hosting file manager, when you work with backups, or when you move your site to another server.
 
-* Create real folders for your attachments.
-* Select the desired folder when uploading an attachment.
-* Filter attachments by folders in WP Media Library.
+## Features
+
+* Define your folders (and subfolders) in **Settings > Media**. They are created on the server automatically.
+* Choose the folder before uploading, in **Media > Add New** or from the block editor sidebar.
+* The original file and all its generated image sizes are stored together in the chosen folder.
+* Filter attachments by folder in the Media Library, and see each file's folder in the list view.
+* Works with uploads from the Media Library, the block editor and the REST API, including the client-side media processing introduced in WordPress 7.1.
+
+## What it does not do
+
+* It does not move files that are already uploaded. Moving files changes their URLs and can break links in your content, so the folder is chosen once, at upload time.
+* Files uploaded without choosing a folder keep the default WordPress location (for example, year and month folders).
 
 ## Installation
 
-1. Upload the plugin files to the **/wp-content/plugins/media-folders-lite** folder, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the **Plugins** screen in WordPress
-1. Use the **Settings > Media** screen to set up your folders.
+1. Install the plugin from the **Plugins** screen in WordPress, or upload the plugin files to `/wp-content/plugins/media-folders-lite`.
+2. Activate the plugin.
+3. Use the **Settings > Media** screen to set up your folders, one per line.
 
-## Frequently Asked Questions
+## Frequently asked questions
 
-### Can I create subfolders?
+**Can I create subfolders?**
+Yes. Write the path with a slash, for example `People/Smiling`. Each line is one folder.
 
-Yes, you can create as many as you like, although this is not good for SEO. We recommend only one level.
+**Can I move my attachments?**
+No. The folder is assigned when the file is uploaded. This keeps every existing URL working.
 
-### Can I filter my attachments by folders?
+**What happens if I deactivate the plugin?**
+Nothing breaks. Your files stay in their folders and their URLs keep working. New uploads go back to the default WordPress location.
 
-Yes, you can filter your attachments in WP Media Library
+**Which characters can I use in folder names?**
+Letters (including accents), numbers, spaces, dashes and slashes for subfolders. Characters that are not valid in folder names or URLs (such as `< > : " | ? * , ;`) and `..` are removed when you save.
 
-### Can I move my attachments?
+## Changelog
 
-No, you will only be able to assign a custom path at the time of uploading your attachment.
+See [readme.txt](readme.txt).
+
+<p align="center"><sub>License GPLv3 · Developed by jbulies</sub></p>

@@ -1,24 +1,38 @@
 window.addEventListener( 'load', function() {
+	var popup = document.querySelector( '.mediafolders-popup' );
+
+	// The pop up is only printed in the post editor (not in the site or widgets editor).
+	if ( ! popup || ! window.wp || ! wp.plugins ) {
+		return;
+	}
+
 	var registerPlugin = wp.plugins.registerPlugin;
-	var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
+	// wp.editor since WordPress 6.6; wp.editPost for older versions.
+	var PluginDocumentSettingPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) ||
+		( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
 	var Button = wp.components.Button;
 	var el = wp.element.createElement;
 
-	var MediaFolders = {
+	if ( ! PluginDocumentSettingPanel ) {
+		return;
+	}
+
+	var MediaFolders = Object.assign( {
 		textContent: 'Select the folder where you want to save the images or files that you upload to this post.',
 		textButton: 'Select Folder',
-		...window.MediaFolders
-	};
+	}, window.MediaFolders );
 
 	function onButtonClick() {
-		var popup = document.querySelector( '.mediafolders-popup' );
 		popup.classList.add( 'open' );
+	}
+
+	function closePopup() {
+		popup.classList.remove( 'open' );
 	}
 
 	// Create elements for panel on sidebar
 	function MediaFoldersDocumentSetting() {
 		return el(
-
 			PluginDocumentSettingPanel,
 			{
 				name: 'media-folders-lite',
@@ -27,7 +41,6 @@ window.addEventListener( 'load', function() {
 				initialOpen: true,
 			},
 			MediaFolders.textContent,
-			
 			el(
 				Button,
 				{
@@ -35,9 +48,8 @@ window.addEventListener( 'load', function() {
 					className: 'mediafolders-panel-button',
 					onClick: onButtonClick,
 				},
-				MediaFolders.textButton,
-			),
-
+				MediaFolders.textButton
+			)
 		);
 	}
 
@@ -46,18 +58,12 @@ window.addEventListener( 'load', function() {
 	} );
 
 	// Close the pop up by clicking on the X or Done!
-	var btnClosePopup1 = document.querySelector( '.mediafolders-popup-close' );
-	var btnClosePopup2 = document.querySelector( '.mediafolders-popup-button > button' );
+	var btnClosePopup1 = popup.querySelector( '.mediafolders-popup-close' );
+	var btnClosePopup2 = popup.querySelector( '.mediafolders-popup-button > button' );
 	if ( btnClosePopup1 ) {
-		btnClosePopup1.addEventListener( 'click', () => {
-			var popup = document.querySelector( '.mediafolders-popup' );
-			popup.classList.remove( 'open' );
-		});
+		btnClosePopup1.addEventListener( 'click', closePopup );
 	}
 	if ( btnClosePopup2 ) {
-		btnClosePopup2.addEventListener( 'click', () => {
-			var popup = document.querySelector( '.mediafolders-popup' );
-			popup.classList.remove( 'open' );
-		});
+		btnClosePopup2.addEventListener( 'click', closePopup );
 	}
-});
+} );
