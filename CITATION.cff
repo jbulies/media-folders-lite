@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "Media Folders Lite"
+abstract: >-
+  WordPress plugin that saves each upload in a real folder of the user's choice
+  inside wp-content/uploads, so files are organized on the server and not only
+  in the dashboard, and filters the Media Library by folder.
+authors:
+  - given-names: "José Ramón"
+    family-names: "Bulies Cruz"
+    orcid: "https://orcid.org/0009-0001-2226-6630"
+version: "1.2.0"
+date-released: "2026-12-14"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/jbulies/media-folders-lite"
+url: "https://wordpress.org/plugins/media-folders-lite/"
+keywords:
+  - wordpress
+  - wordpress plugin
+  - media library
+  - uploads
+  - file organization

@@ -9,7 +9,7 @@
  * Author:            jbulies
  * Text Domain:       media-folders-lite
  * Domain Path:       /languages
- * License:           GPLv3
+ * License:           GPLv3 or later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  */
 

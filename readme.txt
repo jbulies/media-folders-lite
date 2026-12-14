@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.2.0
-License: GPLv3
+License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Upload files to real folders inside wp-content/uploads and filter the Media Library by folder.
@@ -22,7 +22,7 @@ That makes them easy to find when you browse your site over FTP or your hosting 
 * Choose the folder right where you upload: below the upload button in **Media > Add New**, in the **Upload files** tab of the media window, and inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text).
 * The last folder you chose is remembered for your user and preselected everywhere, on any device.
 * The original file and all its generated image sizes are stored together in the chosen folder.
-* Filter attachments by folder in the Media Library grid view and in the media window, and see each file's folder in the list view.
+* Filter attachments by folder in the Media Library (grid and list views) and in the media window, and see each file's folder in the list view.
 * Works with uploads from the Media Library, the block editor and the REST API, including the client-side media processing introduced in WordPress 7.1.
 
 = What it does not do =
@@ -45,7 +45,7 @@ Yes. Write the path with a slash, for example `People/Smiling`. Each line is one
 
 = Can I filter my attachments by folders? =
 
-Yes, in the Media Library grid view and in the media window of the editor. The list view shows the folder of each file in its own column.
+Yes, in the Media Library (grid and list views) and in the media window of the editor. The list view also shows the folder of each file in its own column.
 
 = Can I move my attachments? =
 
@@ -80,7 +80,9 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 * Fixed: folders with similar names (for example "Default" and "- Default", or "People Smiling" and "People/Smiling") shared one label in the Media Library.
 * Fixed: folder names with # or % created file URLs that did not work. These characters, and { }, are now removed when the folders are saved.
 * Security: folder names are always printed as text in the media window.
+* New: folder filter in the list view of the Media Library, next to the type and date filters.
 * Coding standards and accessibility improvements.
+* License: GPLv3 or later (before: GPLv3).
 * Removed the rating request from the footer of Settings > Media (a WordPress screen). The rating link stays in the Plugins screen.
 * Tested with WordPress 6.0 and 7.2.
 

@@ -1,0 +1,8 @@
+# Line endings: LF in the repository and in the working copy (WordPress.org SVN uses LF).
+* text=auto eol=lf
+*.mo binary
+*.png binary
+*.jpg binary
+
+# Left out of GitHub downloads ("Source code" archives).
+/.gitattributes export-ignore
