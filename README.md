@@ -6,7 +6,7 @@
 
 Upload files to **real folders** on your server, chosen right where you upload, and filter the WordPress Media Library by folder.
 
-<a href="https://wordpress.org/plugins/media-folders-lite/"><img alt="WordPress.org version" src="https://img.shields.io/wordpress/plugin/v/media-folders-lite?logo=wordpress&label=WordPress.org&color=3858e9"></a> <img alt="Tested up to" src="https://img.shields.io/wordpress/plugin/tested/media-folders-lite?logo=wordpress&label=tested"> <img alt="Requires WordPress 6.0" src="https://img.shields.io/badge/WordPress-6.0%2B-21759b?logo=wordpress&logoColor=white"> <img alt="PHP 8.0+" src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white"> <img alt="Active installations" src="https://img.shields.io/wordpress/plugin/installs/media-folders-lite?label=active%20installs"> <img alt="Rating" src="https://img.shields.io/wordpress/plugin/stars/media-folders-lite?label=rating"> <img alt="License GPL v3 or later" src="https://img.shields.io/badge/license-GPL%20v3%20or%20later-6b7c8a">
+<a href="https://wordpress.org/plugins/media-folders-lite/"><img alt="WordPress.org version" src="https://img.shields.io/wordpress/plugin/v/media-folders-lite?logo=wordpress&label=WordPress.org&color=3858e9"></a> <img alt="Tested up to" src="https://img.shields.io/wordpress/plugin/tested/media-folders-lite?logo=wordpress&label=tested"> <img alt="Requires WordPress 6.0" src="https://img.shields.io/badge/WordPress-6.0%2B-21759b?logo=wordpress&logoColor=white"> <img alt="PHP 8.0+" src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white"> <img alt="Active installations" src="https://img.shields.io/wordpress/plugin/installs/media-folders-lite?label=active%20installs"> <img alt="Rating" src="https://img.shields.io/wordpress/plugin/stars/media-folders-lite?label=rating"> <img alt="License GPL v3 or later" src="https://img.shields.io/badge/license-GPL%20v3%20or%20later-6b7c8a"> <a href="https://doi.org/10.5281/zenodo.25204538"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25204538.svg"></a>
 
 <img src="docs/img/block-editor.jpg" alt="Image block in the block editor with the Folder selector below the Upload and Media Library buttons" width="860" />
 
@@ -111,5 +111,7 @@ See [CHANGES.md](CHANGES.md).
 ## How to cite
 
 If you use Media Folders Lite in academic work, please cite it using the metadata in [CITATION.cff](CITATION.cff). GitHub shows them under *Cite this repository*.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25204538.svg)](https://doi.org/10.5281/zenodo.25204538)
 
 <p align="center"><sub>License GNU GPL v3 or later · Developed by jbulies</sub></p>

@@ -12,6 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-2226-6630"
 version: "1.2.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25204538"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/jbulies/media-folders-lite"
 url: "https://wordpress.org/plugins/media-folders-lite/"
