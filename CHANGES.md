@@ -4,7 +4,7 @@ To upgrade, update the plugin from the **Plugins** screen in WordPress, or repla
 
 The short version of this list is in [readme.txt](readme.txt), which WordPress.org shows on the plugin page.
 
-## 1.2.0 (not released yet)
+## 1.2.0 (2026-12-14)
 
 - **Folder selector where you upload.** The selector is now inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text), right below the *Upload* and *Media Library* buttons. It also appears in the blocks that draw their own placeholder (Image, Video, Featured Image, Site Logo). The same selector stays in the *Upload files* tab of the media window and in *Media > Add New*, and all of them always show the same folder.
 - **No more cookie.** The chosen folder is sent as the `mediafolders_folder` field with each upload: the multi-file uploader, the browser uploader, the block editor (through the REST API) and REST clients (in the URL). Uploads without this field (other plugins, imports, the Customizer) always use the default WordPress location. Before, the cookie could send them to the last chosen folder.
