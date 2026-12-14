@@ -25,6 +25,9 @@ class MediaFoldersSelect {
 		add_action( 'wp_enqueue_media', [ $this, 'mediafolders_enqueue_script' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'mediafolders_enqueue_media_new' ] );
 
+		// Styles of the selector inside the editor canvas (an iframe since WordPress 6.3).
+		add_action( 'enqueue_block_assets', [ $this, 'mediafolders_enqueue_editor_style' ] );
+
 		// Version 1.1.0 and earlier kept the selection in a cookie.
 		add_action( 'admin_init', [ $this, 'mediafolders_migrate_cookie' ] );
 	}
@@ -73,6 +76,18 @@ class MediaFoldersSelect {
 		];
 
 		wp_add_inline_script( 'mediafolders-select', 'var MediaFoldersSelectData = ' . wp_json_encode( $data ) . ';', 'before' );
+	}
+
+	/**
+	 * Loads the styles of the folder selector of the media blocks inside the editor canvas.
+	 * enqueue_block_assets also runs on the front end: only the editor needs them.
+	 */
+	public function mediafolders_enqueue_editor_style() {
+		if ( ! is_admin() || ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'mediafolders-editor', MEDIAFOLDERS_PLUGIN_URL . 'assets/css/editor.css', [], MEDIAFOLDERS_VERSION );
 	}
 
 	// Media > Add New uses its own uploader, without the media modal.

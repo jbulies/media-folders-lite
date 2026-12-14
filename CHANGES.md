@@ -16,6 +16,8 @@ The short version of this list is in [readme.txt](readme.txt), which WordPress.o
 - **Fix:** folder names with `#` or `%` created file URLs that did not work. These characters, and `{ }`, are now removed when the folders are saved.
 - **Security:** in the media window the folder selector is part of a JavaScript template, where `{{ }}` runs code. A folder name with `{{ }}` (which only users who can manage options can set) could run JavaScript for anyone who opened the media window. Braces are now always printed as text.
 - Removed the rating request from the footer of *Settings > Media*, a WordPress screen. The rating link stays in the *Plugins* screen.
+- The folder selector of the media blocks is styled like the block editor controls (the editor canvas is an iframe without the admin styles). Like the *Upload* and *Media Library* buttons, it is hidden when the block is not selected and its placeholder shows an illustration (WordPress 7.x); a new `assets/css/editor.css` is loaded in the editor with `enqueue_block_assets`.
+- New screenshots, banner (with the "Upload files to a custom folders" typo fixed) and README.
 - Deleting the plugin also removes the last folder saved for each user.
 - Coding standards and accessibility: method visibility, labels linked to their fields, `rel="noopener noreferrer"` on external links, current notice classes. Removed unused constants (`MEDIAFOLDERS_PLUGIN_FILE_NAME`, `MEDIAFOLDERS_TEXT_DOMAIN`, `MEDIAFOLDERS_PLUGIN_NAME`).
 - New text: *Filter by folder*. Spanish translation updated.

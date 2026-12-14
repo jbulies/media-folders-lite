@@ -184,16 +184,29 @@
 				className: 'mediafolders-placeholder-folder',
 				style: { flexBasis: '100%', width: '100%', marginTop: '12px' },
 			},
+			// Inline styles: the editor canvas is an iframe without the admin styles. They follow the
+			// look of the WordPress controls next to it (buttons of 40px, 13px text, gray border).
 			el(
 				'label',
-				{ style: { display: 'inline-flex', alignItems: 'center', gap: '8px', maxWidth: '100%' } },
+				{ style: { display: 'inline-flex', alignItems: 'center', gap: '8px', maxWidth: '100%', fontSize: '13px' } },
 				el( 'span', null, data.labels.folder ),
 				el(
 					'select',
 					{
 						className: 'mediafolders-placeholder-select',
 						value: folder,
-						style: { minWidth: '160px', maxWidth: '100%' },
+						style: {
+							minWidth: '180px',
+							maxWidth: '100%',
+							height: '40px',
+							padding: '0 8px',
+							border: '1px solid #949494',
+							borderRadius: '2px',
+							background: '#fff',
+							color: '#1e1e1e',
+							fontSize: '13px',
+							fontFamily: 'inherit',
+						},
 						onChange: function ( event ) {
 							setFolder( event.target.value );
 						},

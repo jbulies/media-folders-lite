@@ -6,3 +6,4 @@
 
 # Left out of GitHub downloads ("Source code" archives).
 /.gitattributes export-ignore
+/docs export-ignore

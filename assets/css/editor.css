@@ -1,0 +1,20 @@
+/*
+ * Folder selector inside the media blocks of the block editor (loaded inside the editor canvas).
+ * When a placeholder shows its illustration (block not selected), WordPress hides its buttons
+ * and texts: hide the folder selector the same way.
+ */
+.components-placeholder.has-illustration .mediafolders-placeholder-folder {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.wp-block-post-featured-image.is-selected .components-placeholder.has-illustration .mediafolders-placeholder-folder {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+@media not (prefers-reduced-motion) {
+	.components-placeholder.has-illustration .mediafolders-placeholder-folder {
+		transition: opacity 0.1s linear;
+	}
+}

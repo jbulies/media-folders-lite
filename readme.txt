@@ -61,11 +61,12 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 
 == Screenshots ==
 
-1. Media Folders Lite - Settings
-2. Media Folders Lite - Upload
-3. Media Folders Lite - Filter
-4. Media Folders Lite - Folder selector inside the Image block
-5. Media Folders Lite - Folder selector in the media window
+1. Folder selector inside the Image block of the block editor, right below the Upload and Media Library buttons.
+2. Folder selector in the Upload files tab of the media window.
+3. Folder selector in Media > Add New.
+4. Media Library grid filtered by folder.
+5. Media Library list view with the folder filter and the Folder column.
+6. Your folders, one per line, in Settings > Media.
 
 == Changelog ==
 
@@ -82,6 +83,7 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 * Security: folder names are always printed as text in the media window.
 * New: folder filter in the list view of the Media Library, next to the type and date filters.
 * Coding standards and accessibility improvements.
+* The folder selector of the media blocks now looks like the other block editor controls, and it hides with the block buttons when the block is not selected.
 * License: GPLv3 or later (before: GPLv3).
 * Removed the rating request from the footer of Settings > Media (a WordPress screen). The rating link stays in the Plugins screen.
 * Tested with WordPress 6.0 and 7.2.
