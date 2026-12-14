@@ -31,6 +31,9 @@ function mediafolders_uninstall_site() {
 	}
 }
 
+// Last folder chosen by each user (user meta is shared by all the sites of a network).
+delete_metadata( 'user', 0, 'mediafolders_last_folder', '', true );
+
 if ( is_multisite() ) {
 	foreach ( get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) as $mediafolders_site_id ) {
 		switch_to_blog( $mediafolders_site_id );

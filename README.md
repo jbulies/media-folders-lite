@@ -5,7 +5,7 @@ Upload files to real folders inside `wp-content/uploads` and filter the WordPres
 | | |
 |---|---|
 | WordPress plugin | [wordpress.org/plugins/media-folders-lite](https://wordpress.org/plugins/media-folders-lite/) |
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Requires WordPress | 6.0 or later (tested up to 7.2) |
 | Requires PHP | 8.0 or later |
 | License | GPLv3 |
@@ -19,15 +19,17 @@ That makes them easy to find when you browse your site over FTP or your hosting 
 ## Features
 
 * Define your folders (and subfolders) in **Settings > Media**. They are created on the server automatically.
-* Choose the folder before uploading, in **Media > Add New** or from the block editor sidebar.
+* Choose the folder right where you upload: below the upload button in **Media > Add New**, in the **Upload files** tab of the media window, and inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text).
+* The last folder you chose is remembered for your user and preselected everywhere, on any device.
 * The original file and all its generated image sizes are stored together in the chosen folder.
-* Filter attachments by folder in the Media Library, and see each file's folder in the list view.
+* Filter attachments by folder in the Media Library grid view and in the media window, and see each file's folder in the list view.
 * Works with uploads from the Media Library, the block editor and the REST API, including the client-side media processing introduced in WordPress 7.1.
 
 ## What it does not do
 
 * It does not move files that are already uploaded. Moving files changes their URLs and can break links in your content, so the folder is chosen once, at upload time.
 * Files uploaded without choosing a folder keep the default WordPress location (for example, year and month folders).
+* It never changes where other plugins, imports or the Customizer save their files: only uploads made with a folder selector go to a custom folder.
 
 ## Installation
 
@@ -47,7 +49,7 @@ No. The folder is assigned when the file is uploaded. This keeps every existing 
 Nothing breaks. Your files stay in their folders and their URLs keep working. New uploads go back to the default WordPress location.
 
 **Which characters can I use in folder names?**
-Letters (including accents), numbers, spaces, dashes and slashes for subfolders. Characters that are not valid in folder names or URLs (such as `< > : " | ? * , ;`) and `..` are removed when you save.
+Letters (including accents), numbers, spaces, dashes and slashes for subfolders. Characters that are not valid in folder names or that break file URLs (`< > : " | ? * , ; # % { }`) and `..` are removed when you save.
 
 ## Changelog
 

@@ -15,9 +15,6 @@ class MediaFoldersBuild {
 		// Set plugin row meta
 		add_filter( 'plugin_row_meta', [ $this, 'mediafolders_plugin_row_meta' ], 10, 2 );
 
-		// Set admin footer text
-		add_filter( 'admin_footer_text', [ $this, 'mediafolders_admin_footer_text' ], 1 );
-
 		// Add styles
 		add_action( 'admin_enqueue_scripts', [ $this, 'mediafolders_style' ] );
 
@@ -43,15 +40,15 @@ class MediaFoldersBuild {
 		add_action( 'admin_init', [ $this, 'mediafolders_register_setting' ] );
 	}
 
-	function mediafolders_style() {
+	public function mediafolders_style() {
 		wp_enqueue_style( 'mediafolders-admin', MEDIAFOLDERS_PLUGIN_URL . 'assets/css/style.css', [], MEDIAFOLDERS_VERSION );
 	}
 
-	function mediafolders_admin_notice() {
+	public function mediafolders_admin_notice() {
 		// Check transient, if available display notice
 		if ( get_transient( 'mediafolders_admin_notice' ) ) {
 			?>
-			<div class="updated notice is-dismissible">
+			<div class="notice notice-success is-dismissible">
 				<p>
 					<?php esc_html_e( 'Thank you for choosing Media Folders Lite!', 'media-folders-lite' ); ?>
 					<strong>
@@ -65,45 +62,27 @@ class MediaFoldersBuild {
 		}
 	}
 
-	function mediafolders_plugin_action_links( $actions ) {
+	public function mediafolders_plugin_action_links( $actions ) {
 
 		$actions['settings'] = '<a href="' . esc_url( admin_url( 'options-media.php' ) ) . '">' . esc_html__( 'Settings', 'media-folders-lite' ) . '</a>';
 
 		return $actions;
 	}
 
-	function mediafolders_plugin_row_meta( $plugin_meta, $plugin_file ) {
+	public function mediafolders_plugin_row_meta( $plugin_meta, $plugin_file ) {
 
 		if ( MEDIAFOLDERS_PLUGIN_BASENAME === $plugin_file ) {
 			$plugin_meta[] = sprintf(
 				'<strong>%1$s %2$s</strong>',
 				esc_html__( 'Please rate us', 'media-folders-lite' ),
-				'<a href="https://wordpress.org/support/plugin/media-folders-lite/reviews?rate=5#new-post" target="_blank" class="mediafolders-rating-link">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+				'<a href="https://wordpress.org/support/plugin/media-folders-lite/reviews?rate=5#new-post" target="_blank" rel="noopener noreferrer" class="mediafolders-rating-link">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
 			);
 		}
 
 		return $plugin_meta;
 	}
 
-	function mediafolders_admin_footer_text( $footer_text ) {
-		// We are making sure that this message will be only on Options Media page
-		if ( function_exists( 'get_current_screen' ) ) {
-			$current_screen = get_current_screen();
-
-			if ( $current_screen && 'options-media' === $current_screen->id ) {
-				$footer_text = sprintf(
-					/* translators: 1: plugin name, 2: five-star rating link */
-					esc_html__( 'If you like %1$s please leave us a %2$s rating. A huge thanks in advance!', 'media-folders-lite' ),
-					sprintf( '<strong>%s</strong>', esc_html__( 'Media Folders Lite', 'media-folders-lite' ) ),
-					'<a href="https://wordpress.org/support/plugin/media-folders-lite/reviews?rate=5#new-post" target="_blank" class="mediafolders-rating-link">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
-				);
-			}
-		}
-
-		return $footer_text;
-	}
-
-	function mediafolders_register_setting() {
+	public function mediafolders_register_setting() {
 		register_setting(
 			'media',
 			'mediafolders_option',
@@ -126,26 +105,27 @@ class MediaFoldersBuild {
 			__( 'Define your folders', 'media-folders-lite' ),
 			[ $this, 'mediafolders_input_callback' ],
 			'media',
-			'mediafolders_section'
+			'mediafolders_section',
+			[ 'label_for' => 'mediafolders_option' ]
 		);
 	}
 
 	/**
 	 * Cleans the folder list before saving it: one folder per line, relative to the uploads directory.
 	 *
-	 * Removes characters that are not valid in folder names or that would break the selection cookie,
-	 * "." and ".." segments (so a folder can never point outside the uploads directory), repeated or
+	 * Removes characters that are not valid in folder names or that break file URLs (# %) or the
+	 * media window templates ({ }), "." and ".." segments (so a folder can never point outside the uploads directory), repeated or
 	 * surrounding slashes, empty lines and duplicates. Spaces, accents and letter case are kept.
 	 *
 	 * @param mixed $value Raw value from the settings form.
 	 * @return string Clean list, one folder per line.
 	 */
-	function mediafolders_sanitize_folders( $value ) {
+	public function mediafolders_sanitize_folders( $value ) {
 		$folders = [];
 
 		foreach ( preg_split( '/\R/', (string) $value ) as $line ) {
 			$line     = str_replace( '\\', '/', wp_strip_all_tags( $line ) );
-			$line     = preg_replace( '#[<>:"|?*,;\x00-\x1F]#', '', $line );
+			$line     = preg_replace( '/[<>:"|?*,;#%{}\x00-\x1F]/', '', $line );
 			$segments = array_filter(
 				array_map( 'trim', explode( '/', $line ) ),
 				function ( $segment ) {
@@ -162,7 +142,7 @@ class MediaFoldersBuild {
 		return implode( "\n", $folders );
 	}
 
-	function mediafolders_input_callback() {
+	public function mediafolders_input_callback() {
 		?>
 		<p>
 			<?php esc_html_e( 'Define your folders one per line.', 'media-folders-lite' ); ?>
@@ -184,23 +164,42 @@ class MediaFoldersBuild {
 		<?php
 	}
 
-	function mediafolders_select() {
+	/**
+	 * Folder selector below the upload button (Media > Add New and the media modal).
+	 *
+	 * The "name" attribute sends the folder with the form of the browser uploader; select.js sends
+	 * it with every upload of the multi-file uploader and keeps all selectors in sync.
+	 *
+	 * In the media window this HTML is part of a JavaScript template, where "{{ }}" runs code:
+	 * braces are printed as HTML entities so a folder name can never be run as code.
+	 */
+	public function mediafolders_select() {
+		if ( ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
+
 		$folders = mediafolders_get_folders();
+		$current = mediafolders_get_last_folder();
 		?>
 		<h2 class="mediafolders-select-title">
 			<?php esc_html_e( 'Select the folder', 'media-folders-lite' ); ?>
 		</h2>
-		<select class="mediafolders-select-js" onchange="document.cookie='mediafolders_cookie=' + encodeURIComponent( event.target.value ) + ';path=<?php echo esc_js( COOKIEPATH ); ?>'">
+		<select name="mediafolders_folder" class="mediafolders-select-js" aria-label="<?php esc_attr_e( 'Select the folder', 'media-folders-lite' ); ?>">
 			<option value="">
 				<?php esc_html_e( '- Default', 'media-folders-lite' ); ?>
 			</option>
 			<?php
+			$braces = [
+				'{' => '&#123;',
+				'}' => '&#125;',
+			];
+
 			foreach ( $folders as $folder ) {
-				echo '<option value="' . esc_attr( $folder ) . '">' . esc_html( $folder ) . '</option>';
+				$text = strtr( $folder, $braces );
+				echo '<option value="' . esc_attr( $text ) . '"' . selected( $folder, $current, false ) . '>' . esc_html( $text ) . '</option>';
 			}
 			?>
 		</select>
-		<img class="mediafolders-img-js" alt="" onload="var match = document.cookie.match( new RegExp( '(^| )mediafolders_cookie=([^;]+)' ) ); document.getElementsByClassName('mediafolders-select-js')[0].value = match ? decodeURIComponent( match[2] ) : '';" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs="/>
 		<ul></ul>
 		<?php
 	}

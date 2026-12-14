@@ -20,7 +20,7 @@ class MediaFoldersTaxonomy {
 	}
 
 	// Register new taxonomy to apply to attachments
-	function mediafolders_add_taxonomy() {
+	public function mediafolders_add_taxonomy() {
 
 		$args = [
 			'public'                => false,
@@ -41,7 +41,7 @@ class MediaFoldersTaxonomy {
 	 *
 	 * @param int $post_id Attachment ID.
 	 */
-	function mediafolders_set_attachment_folder( $post_id ) {
+	public function mediafolders_set_attachment_folder( $post_id ) {
 		$file   = (string) get_post_meta( $post_id, '_wp_attached_file', true );
 		$folder = '' !== $file ? dirname( $file ) : '';
 
@@ -49,11 +49,15 @@ class MediaFoldersTaxonomy {
 			$folder = __( '- Default', 'media-folders-lite' );
 		}
 
-		wp_set_object_terms( $post_id, $folder, 'mediafolders-taxonomy' );
+		$term_id = mediafolders_get_term_id( $folder );
+
+		if ( $term_id ) {
+			wp_set_object_terms( $post_id, $term_id, 'mediafolders-taxonomy' );
+		}
 	}
 
 	// Remove unused terms after deleting an attachment
-	function mediafolders_after_delete_post( $post_id, $post = null ) {
+	public function mediafolders_after_delete_post( $post_id, $post = null ) {
 		if ( $post instanceof WP_Post && 'attachment' !== $post->post_type ) {
 			return;
 		}
@@ -62,7 +66,7 @@ class MediaFoldersTaxonomy {
 	}
 
 	// Remove unused terms
-	function mediafolders_remove_unused_term() {
+	public function mediafolders_remove_unused_term() {
 
 		$terms = get_terms( [
 			'taxonomy'   => 'mediafolders-taxonomy',
@@ -84,7 +88,7 @@ class MediaFoldersTaxonomy {
 	// but what would happen if the user downloads the plugin without translations, uses it and then downloads the translations?
 	// The result would be that the user would have two terms (- Default) one translated and one not.
 	// For a specific case like that we apply the following correction.
-	function mediafolders_fix_default_term() {
+	public function mediafolders_fix_default_term() {
 
 		$default = __( '- Default', 'media-folders-lite' );
 
@@ -92,8 +96,9 @@ class MediaFoldersTaxonomy {
 			return;
 		}
 
-		$term_default    = term_exists( '- Default', 'mediafolders-taxonomy' );
-		$term_translated = term_exists( $default, 'mediafolders-taxonomy' );
+		// Only when both labels exist: the untranslated one and the translated one.
+		$term_default    = mediafolders_get_term_id( '- Default', false );
+		$term_translated = mediafolders_get_term_id( $default, false );
 
 		if ( ! $term_default || ! $term_translated ) {
 			return;
@@ -108,14 +113,14 @@ class MediaFoldersTaxonomy {
 			'tax_query'   => [
 				[
 					'taxonomy' => 'mediafolders-taxonomy',
-					'field'    => 'name',
-					'terms'    => '- Default',
+					'field'    => 'term_id',
+					'terms'    => $term_default,
 				],
 			],
 		] );
 
 		foreach ( $posts as $post_id ) {
-			wp_set_object_terms( $post_id, $default, 'mediafolders-taxonomy' );
+			wp_set_object_terms( $post_id, $term_translated, 'mediafolders-taxonomy' );
 		}
 
 		$this->mediafolders_remove_unused_term();

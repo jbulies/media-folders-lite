@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-14T10:48:39+00:00\n"
+"PO-Revision-Date: 2026-12-14T16:00:31+00:00\n"
 "POT-Creation-Date: 2022-06-01 01:06-0400\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Media Folders Lite 1.1.0\n"
+"Project-Id-Version: Media Folders Lite 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: .\n"
@@ -22,7 +22,6 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: media-folders.php:4
-#: includes/build.php:97
 msgid "Media Folders Lite"
 msgstr "Media Folders Lite"
 
@@ -36,71 +35,66 @@ msgstr "Sube archivos a carpetas reales personalizadas dentro del directorio de 
 msgid "jbulies"
 msgstr "jbulies"
 
-#: includes/build.php:29
+#: includes/build.php:26
+#: includes/select.php:70
 msgid "Folder"
 msgstr "Directorio"
 
-#: includes/build.php:56
+#: includes/build.php:53
 msgid "Thank you for choosing Media Folders Lite!"
 msgstr "Gracias por elegir Media Folders Lite!"
 
-#: includes/build.php:58
+#: includes/build.php:55
 msgid "Configure your folders in Settings > Media"
 msgstr "Configura tus directorios en Ajustes > Medios"
 
-#: includes/build.php:70
+#: includes/build.php:67
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/build.php:80
+#: includes/build.php:77
 msgid "Please rate us"
 msgstr "Por favor califícanos"
 
-#. translators: 1: plugin name, 2: five-star rating link
-#: includes/build.php:96
-#, php-format
-msgid "If you like %1$s please leave us a %2$s rating. A huge thanks in advance!"
-msgstr "Si te gusta %1$s déjanos una calificación de %2$s. ¡Muchísimas gracias de antemano!"
-
-#: includes/build.php:119
+#: includes/build.php:98
 msgid "Media Upload Folders"
 msgstr "Directorios de carga de medios"
 
-#: includes/build.php:126
+#: includes/build.php:105
 msgid "Define your folders"
 msgstr "Defina sus directorios"
 
-#: includes/build.php:168
+#: includes/build.php:148
 msgid "Define your folders one per line."
 msgstr "Defina los directorios uno por línea."
 
-#: includes/build.php:171
+#: includes/build.php:151
 msgid "Example:"
 msgstr "Ejemplo:"
 
-#: includes/build.php:172
+#: includes/build.php:152
 msgid "People"
 msgstr "Personas"
 
-#: includes/build.php:173
+#: includes/build.php:153
 msgid "People/Smiling"
 msgstr "Personas/Sonriendo"
 
 #. translators: %s: plugin author name
-#: includes/build.php:181
+#: includes/build.php:161
 #, php-format
 msgid "Developed by %s"
 msgstr "Desarrollado por %s"
 
-#: includes/build.php:191
-#: includes/select.php:59
+#: includes/build.php:185
+#: includes/build.php:187
 msgid "Select the folder"
 msgstr "Seleccione el directorio"
 
-#: includes/build.php:195
-#: includes/select.php:66
+#: includes/build.php:189
+#: includes/select.php:71
 #: includes/taxonomy.php:49
-#: includes/taxonomy.php:89
+#: includes/taxonomy.php:93
 msgid "- Default"
 msgstr "- Predeterminado"
 
@@ -108,18 +102,6 @@ msgstr "- Predeterminado"
 msgid "All folders"
 msgstr "Todos los directorios"
 
-#: includes/select.php:29
-msgid "Select the folder where you want to save the images or files that you upload to this post."
-msgstr "Seleccione el directorio donde desea guardar las imágenes o archivos que suba a esta publicación."
-
-#: includes/select.php:30
-msgid "Select Folder"
-msgstr "Seleccionar directorio"
-
-#: includes/select.php:62
-msgid "Select the folder where you want to save your image or file"
-msgstr "Seleccione el directorio donde desea guardar su imagen o archivo"
-
-#: includes/select.php:76
-msgid "Done!"
-msgstr "Hecho!"
+#: includes/filter.php:33
+msgid "Filter by folder"
+msgstr "Filtrar por carpeta"

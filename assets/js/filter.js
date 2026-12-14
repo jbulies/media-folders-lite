@@ -39,7 +39,10 @@
 			const filterList = {};
 			for ( const slug in MediaLibraryTaxonomyFilterData.filter ) {
 				const key = slug.charAt( 0 ).toUpperCase() + slug.slice( 1 );
-				filterList[`MediaLibraryFilter${key}`] = this.createFilter( MediaLibraryTaxonomyFilterData.filter[slug], slug );
+				const Filter = this.createFilter( MediaLibraryTaxonomyFilterData.filter[slug], slug );
+				Filter.filterLabel = MediaLibraryTaxonomyFilterData.filter[slug].filterLabel;
+				Filter.selectId = 'media-attachment-taxonomy-filter-' + slug;
+				filterList[`MediaLibraryFilter${key}`] = Filter;
 			}
 			/**
 			 * Extend and override wp.media.view.AttachmentsBrowser to include our new filter
@@ -49,12 +52,22 @@
 				createToolbar: function () {
 					// Make sure to load the original toolbar.
 					AttachmentsBrowser.prototype.createToolbar.call( this );
+					// style.css places the folder filter according to the filter bar of this WordPress version.
+					this.$el.addClass( MediaLibraryTaxonomyFilterData.legacyToolbar ? 'mediafolders-legacy-toolbar' : 'mediafolders-has-filter' );
 					// Setup our filters from array.
 					for ( const key in filterList ) {
+						// A <select> needs a label, like the WordPress filters (visible since WordPress 7.0).
+						this.toolbar.set( key + 'Label', new wp.media.view.Label( {
+							value: filterList[key].filterLabel,
+							attributes: {
+								for: filterList[key].selectId
+							},
+							priority: -74
+						} ).render() );
 						this.toolbar.set( key, new filterList[key]( {
 							controller: this.controller,
 							model: this.collection.props,
-							priority: -75
+							priority: -73
 						} ).render() );
 					}
 				}

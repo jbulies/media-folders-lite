@@ -4,7 +4,7 @@ Tags: media, folders, upload, media library, upload directory
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,15 +19,17 @@ That makes them easy to find when you browse your site over FTP or your hosting 
 = Features =
 
 * Define your folders (and subfolders) in **Settings > Media**. They are created on the server automatically.
-* Choose the folder before uploading, in **Media > Add New** or from the block editor sidebar.
+* Choose the folder right where you upload: below the upload button in **Media > Add New**, in the **Upload files** tab of the media window, and inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text).
+* The last folder you chose is remembered for your user and preselected everywhere, on any device.
 * The original file and all its generated image sizes are stored together in the chosen folder.
-* Filter attachments by folder in the Media Library, and see each file's folder in the list view.
+* Filter attachments by folder in the Media Library grid view and in the media window, and see each file's folder in the list view.
 * Works with uploads from the Media Library, the block editor and the REST API, including the client-side media processing introduced in WordPress 7.1.
 
 = What it does not do =
 
 * It does not move files that are already uploaded. Moving files changes their URLs and can break links in your content, so the folder is chosen once, at upload time.
 * Files uploaded without choosing a folder keep the default WordPress location (for example, year and month folders).
+* It never changes where other plugins, imports or the Customizer save their files: only uploads made with a folder selector go to a custom folder.
 
 == Installation ==
 
@@ -43,7 +45,7 @@ Yes. Write the path with a slash, for example `People/Smiling`. Each line is one
 
 = Can I filter my attachments by folders? =
 
-Yes, in the Media Library (grid and list views) and in the media window of the editor.
+Yes, in the Media Library grid view and in the media window of the editor. The list view shows the folder of each file in its own column.
 
 = Can I move my attachments? =
 
@@ -55,17 +57,32 @@ Nothing breaks. Your files stay in their folders and their URLs keep working. Ne
 
 = Which characters can I use in folder names? =
 
-Letters (including accents), numbers, spaces, dashes and slashes for subfolders. Characters that are not valid in folder names or URLs (such as `< > : " | ? * , ;`) and `..` are removed when you save.
+Letters (including accents), numbers, spaces, dashes and slashes for subfolders. Characters that are not valid in folder names or that break file URLs (`< > : " | ? * , ; # % { }`) and `..` are removed when you save.
 
 == Screenshots ==
 
 1. Media Folders Lite - Settings
 2. Media Folders Lite - Upload
 3. Media Folders Lite - Filter
-4. Media Folders Lite - Gutenberg Sidebar
-5. Media Folders Lite - Pop-up
+4. Media Folders Lite - Folder selector inside the Image block
+5. Media Folders Lite - Folder selector in the media window
 
 == Changelog ==
+
+= 1.2.0 =
+* New: the folder selector is now inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text), right below the Upload and Media Library buttons.
+* New: the folder selector of the media window and Media > Add New always shows the folder that will be used.
+* The last folder chosen is now saved for each user (instead of a browser cookie), so it is the same on every device and browser.
+* The chosen folder is now sent with each upload. Uploads made by other plugins, imports or the Customizer are no longer redirected to the last chosen folder.
+* Removed the block editor sidebar panel and its pop-up: the selector is now where you upload.
+* Removed inline JavaScript from the admin screens.
+* Fixed: since WordPress 7.0 the folder filter was hidden in the media window, and the plugin styles squeezed the WordPress filters there. The folder filter now has its own "Filter by folder" label, like the WordPress filters.
+* Fixed: folders with similar names (for example "Default" and "- Default", or "People Smiling" and "People/Smiling") shared one label in the Media Library.
+* Fixed: folder names with # or % created file URLs that did not work. These characters, and { }, are now removed when the folders are saved.
+* Security: folder names are always printed as text in the media window.
+* Coding standards and accessibility improvements.
+* Removed the rating request from the footer of Settings > Media (a WordPress screen). The rating link stays in the Plugins screen.
+* Tested with WordPress 6.0 and 7.2.
 
 = 1.1.0 =
 * Tested with WordPress 7.2 and PHP 8.3.
@@ -91,6 +108,9 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+The folder selector is now inside the media blocks of the editor and the last folder chosen is remembered for your user.
 
 = 1.1.0 =
 Compatibility with WordPress 7.2, a fix for uploads made through the REST API, and safer folder names.

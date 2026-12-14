@@ -3,83 +3,102 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Folder selector shared by every place where files are uploaded.
+ *
+ * The same selector appears below the upload button in Media > Add New, in the "Upload files"
+ * tab of the media modal and inside the media blocks of the block editor (Image, Gallery,
+ * Video, Audio, File, Cover...). The chosen folder is sent together with each upload, and the
+ * last folder chosen is saved as a preference of the user, so every selector shows it.
+ */
 class MediaFoldersSelect {
 
 	public function __construct() {
-		// Register script
-		add_action( 'init', [ $this, 'mediafolders_sidebar_plugin_register' ] );
+		// Last folder chosen by each user.
+		add_action( 'init', [ $this, 'mediafolders_register_user_meta' ] );
 
-		// Enqueue script
-		add_action( 'enqueue_block_editor_assets', [ $this, 'mediafolders_sidebar_plugin_script_enqueue' ] );
+		// Register script.
+		add_action( 'init', [ $this, 'mediafolders_register_script' ] );
 
-		// Load html template of the pop up in footer
-		add_action( 'admin_footer', [ $this, 'mediafolders_insert_popup' ] );
+		// Enqueue script where files can be uploaded.
+		add_action( 'enqueue_block_editor_assets', [ $this, 'mediafolders_enqueue_script' ] );
+		add_action( 'wp_enqueue_media', [ $this, 'mediafolders_enqueue_script' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'mediafolders_enqueue_media_new' ] );
+
+		// Version 1.1.0 and earlier kept the selection in a cookie.
+		add_action( 'admin_init', [ $this, 'mediafolders_migrate_cookie' ] );
 	}
 
-	// Register script
-	function mediafolders_sidebar_plugin_register() {
+	public function mediafolders_register_user_meta() {
+		register_meta(
+			'user',
+			'mediafolders_last_folder',
+			[
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'mediafolders_validate_folder',
+				'auth_callback'     => function () {
+					return current_user_can( 'upload_files' );
+				},
+			]
+		);
+	}
+
+	public function mediafolders_register_script() {
 		wp_register_script(
-			'mediafolders-plugin-select-js',
+			'mediafolders-select',
 			MEDIAFOLDERS_PLUGIN_URL . 'assets/js/select.js',
-			[ 'wp-plugins', 'wp-element', 'wp-components', 'wp-editor' ],
+			[ 'wp-api-fetch', 'wp-hooks', 'wp-element' ],
 			MEDIAFOLDERS_VERSION,
 			true
 		);
-		$translation_array = [
-			'textContent' => __( 'Select the folder where you want to save the images or files that you upload to this post.', 'media-folders-lite' ),
-			'textButton'  => __( 'Select Folder', 'media-folders-lite' ),
-		];
-		wp_localize_script( 'mediafolders-plugin-select-js', 'MediaFolders', $translation_array );
 	}
 
-	// Enqueue script
-	function mediafolders_sidebar_plugin_script_enqueue() {
-		wp_enqueue_script( 'mediafolders-plugin-select-js' );
-	}
-
-	// Only the post editor (block editor) needs the pop up.
-	function mediafolders_is_post_editor() {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-
-		return $screen && 'post' === $screen->base && method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor();
-	}
-
-	// Pop up html template
-	function mediafolders_insert_popup() {
-		if ( ! $this->mediafolders_is_post_editor() ) {
+	public function mediafolders_enqueue_script() {
+		if ( ! current_user_can( 'upload_files' ) || wp_script_is( 'mediafolders-select', 'enqueued' ) ) {
 			return;
 		}
 
-		$folders = mediafolders_get_folders();
-		?>
-		<div class="mediafolders-popup">
-			<div class="mediafolders-popup-inner">
-				<span class="mediafolders-popup-close">&times;</span>
-				<h2 class="mediafolders-popup-title">
-					<?php esc_html_e( 'Select the folder', 'media-folders-lite' ); ?>
-				</h2>
-				<p>
-					<?php esc_html_e( 'Select the folder where you want to save your image or file', 'media-folders-lite' ); ?>
-				</p>
-				<select class="mediafolders-popup-select" onchange="document.cookie='mediafolders_cookie=' + encodeURIComponent( event.target.value ) + ';path=<?php echo esc_js( COOKIEPATH ); ?>'">
-					<option value="">
-						<?php esc_html_e( '- Default', 'media-folders-lite' ); ?>
-					</option>
-					<?php
-					foreach ( $folders as $folder ) {
-						echo '<option value="' . esc_attr( $folder ) . '">' . esc_html( $folder ) . '</option>';
-					}
-					?>
-				</select>
-				<div class="mediafolders-popup-button">
-					<button type="button">
-						<?php esc_html_e( 'Done!', 'media-folders-lite' ); ?>
-					</button>
-				</div>
-				<img class="mediafolders-img-js" alt="" onload="var match = document.cookie.match( new RegExp( '(^| )mediafolders_cookie=([^;]+)' ) ); document.getElementsByClassName('mediafolders-popup-select')[0].value = match ? decodeURIComponent( match[2] ) : '';" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs="/>
-			</div>
-		</div>
-		<?php
+		wp_enqueue_script( 'mediafolders-select' );
+
+		$data = [
+			'folders' => mediafolders_get_folders(),
+			'current' => mediafolders_get_last_folder(),
+			'labels'  => [
+				'folder'  => __( 'Folder', 'media-folders-lite' ),
+				'default' => __( '- Default', 'media-folders-lite' ),
+			],
+		];
+
+		wp_add_inline_script( 'mediafolders-select', 'var MediaFoldersSelectData = ' . wp_json_encode( $data ) . ';', 'before' );
+	}
+
+	// Media > Add New uses its own uploader, without the media modal.
+	public function mediafolders_enqueue_media_new( $hook_suffix ) {
+		if ( 'media-new.php' === $hook_suffix ) {
+			$this->mediafolders_enqueue_script();
+		}
+	}
+
+	/**
+	 * Moves the folder kept in the old selection cookie to the user preference, then deletes the cookie.
+	 */
+	public function mediafolders_migrate_cookie() {
+		$cookie = filter_input( INPUT_COOKIE, 'mediafolders_cookie' );
+
+		if ( null === $cookie || headers_sent() ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
+
+		if ( $user_id && current_user_can( 'upload_files' ) && ! metadata_exists( 'user', $user_id, 'mediafolders_last_folder' ) ) {
+			update_user_meta( $user_id, 'mediafolders_last_folder', mediafolders_validate_folder( $cookie ) );
+		}
+
+		setcookie( 'mediafolders_cookie', '', time() - YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN );
 	}
 }
 

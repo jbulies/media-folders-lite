@@ -18,8 +18,11 @@ class MediaFolders {
 		add_action( 'update_option_mediafolders_option', [ $this, 'mediafolders_create_folders' ] );
 	}
 
+	// Only uploads that carry a folder chosen in a folder selector go to a custom folder.
 	public function mediafolders_add_upload_dir_filter( $file ) {
-		add_filter( 'upload_dir', [ $this, 'mediafolders_upload_dir' ] );
+		if ( '' !== mediafolders_get_selected_folder() ) {
+			add_filter( 'upload_dir', [ $this, 'mediafolders_upload_dir' ] );
+		}
 
 		return $file;
 	}
