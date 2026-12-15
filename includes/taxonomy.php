@@ -42,14 +42,7 @@ class MediaFoldersTaxonomy {
 	 * @param int $post_id Attachment ID.
 	 */
 	public function mediafolders_set_attachment_folder( $post_id ) {
-		$file   = (string) get_post_meta( $post_id, '_wp_attached_file', true );
-		$folder = '' !== $file ? dirname( $file ) : '';
-
-		if ( ! in_array( $folder, mediafolders_get_folders(), true ) ) {
-			$folder = __( '- Default', 'media-folders-lite' );
-		}
-
-		$term_id = mediafolders_get_term_id( $folder );
+		$term_id = mediafolders_get_term_id( mediafolders_attachment_label( $post_id ) );
 
 		if ( $term_id ) {
 			wp_set_object_terms( $post_id, $term_id, 'mediafolders-taxonomy' );

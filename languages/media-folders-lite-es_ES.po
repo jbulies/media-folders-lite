@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-14T16:00:31+00:00\n"
+"PO-Revision-Date: 2026-12-15T02:13:50+00:00\n"
 "POT-Creation-Date: 2022-06-01 01:06-0400\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Media Folders Lite 1.2.0\n"
+"Project-Id-Version: Media Folders Lite 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
 "X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: .\n"
@@ -36,17 +36,17 @@ msgid "jbulies"
 msgstr "jbulies"
 
 #: includes/build.php:26
-#: includes/select.php:70
+#: includes/select.php:85
 msgid "Folder"
-msgstr "Directorio"
+msgstr "Carpeta"
 
 #: includes/build.php:53
 msgid "Thank you for choosing Media Folders Lite!"
-msgstr "Gracias por elegir Media Folders Lite!"
+msgstr "¡Gracias por elegir Media Folders Lite!"
 
 #: includes/build.php:55
 msgid "Configure your folders in Settings > Media"
-msgstr "Configura tus directorios en Ajustes > Medios"
+msgstr "Configura tus carpetas en «Ajustes > Medios»"
 
 #: includes/build.php:67
 msgid "Settings"
@@ -54,19 +54,19 @@ msgstr "Ajustes"
 
 #: includes/build.php:77
 msgid "Please rate us"
-msgstr "Por favor califícanos"
+msgstr "Por favor, valóranos"
 
 #: includes/build.php:98
 msgid "Media Upload Folders"
-msgstr "Directorios de carga de medios"
+msgstr "Carpetas de subida de medios"
 
 #: includes/build.php:105
 msgid "Define your folders"
-msgstr "Defina sus directorios"
+msgstr "Define tus carpetas"
 
 #: includes/build.php:148
 msgid "Define your folders one per line."
-msgstr "Defina los directorios uno por línea."
+msgstr "Define tus carpetas una por línea."
 
 #: includes/build.php:151
 msgid "Example:"
@@ -80,28 +80,141 @@ msgstr "Personas"
 msgid "People/Smiling"
 msgstr "Personas/Sonriendo"
 
+#: includes/build.php:178
+#: includes/build.php:180
+msgid "Select the folder"
+msgstr "Seleccionar la carpeta"
+
+#: includes/build.php:182
+#: includes/filter.php:82
+#: includes/relabel.php:204
+#: includes/select.php:86
+#: includes/taxonomy.php:86
+#: media-folders.php:178
+#: media-folders.php:188
+msgid "- Default"
+msgstr "- Por defecto"
+
+#: includes/create.php:16
+msgid "Administrators"
+msgstr "Administradores"
+
+#: includes/create.php:17
+msgid "Editors and administrators"
+msgstr "Editores y administradores"
+
+#: includes/create.php:18
+msgid "Anyone who can upload files"
+msgstr "Cualquiera que pueda subir archivos"
+
+#: includes/create.php:68
+#: includes/create.php:89
+msgid "Who can create folders"
+msgstr "Quién puede crear carpetas"
+
+#: includes/create.php:98
+msgid "They create folders with \"New folder\" in the folder selector, wherever files are uploaded. New folders are added to the list above."
+msgstr "Crean carpetas con \"Nueva carpeta\" en el selector de carpetas, allí donde se suben archivos. Las carpetas nuevas se añaden a la lista de arriba."
+
 #. translators: %s: plugin author name
-#: includes/build.php:161
+#: includes/create.php:105
 #, php-format
 msgid "Developed by %s"
 msgstr "Desarrollado por %s"
 
-#: includes/build.php:185
-#: includes/build.php:187
-msgid "Select the folder"
-msgstr "Seleccione el directorio"
+#: includes/create.php:145
+msgid "The folder chosen in \"Inside\" is no longer in the list. Reload the page and try again."
+msgstr "La carpeta elegida en \"Dentro de\" ya no está en la lista. Recarga la página e inténtalo de nuevo."
 
-#: includes/build.php:189
-#: includes/select.php:71
-#: includes/taxonomy.php:49
-#: includes/taxonomy.php:93
-msgid "- Default"
-msgstr "- Predeterminado"
+#: includes/create.php:149
+#: includes/select.php:97
+msgid "The name cannot contain slashes. Choose where the folder goes in \"Inside\"."
+msgstr "El nombre no puede llevar barras. Elige dónde va la carpeta en \"Dentro de\"."
 
-#: includes/filter.php:32
-msgid "All folders"
-msgstr "Todos los directorios"
+#: includes/create.php:155
+msgid "Write a valid folder name."
+msgstr "Escribe un nombre de carpeta válido."
 
-#: includes/filter.php:33
+#: includes/create.php:161
+msgid "The folder path is too long. Use a shorter name."
+msgstr "La ruta de la carpeta es demasiado larga. Usa un nombre más corto."
+
+#. translators: %s: folder path
+#: includes/create.php:192
+#, php-format
+msgid "There is already a folder called \"%s\"."
+msgstr "Ya existe una carpeta llamada \"%s\"."
+
+#: includes/create.php:197
+msgid "The server did not allow creating the folder. Check the permissions of the uploads folder."
+msgstr "El servidor no permitió crear la carpeta. Revisa los permisos de la carpeta de subidas."
+
+#: includes/create.php:211
+msgid "The folder was created on the server but could not be added to the list."
+msgstr "La carpeta se creó en el servidor, pero no se pudo añadir a la lista."
+
+#: includes/filter.php:316
+#: includes/filter.php:347
 msgid "Filter by folder"
 msgstr "Filtrar por carpeta"
+
+#: includes/filter.php:318
+#: includes/filter.php:346
+msgid "All folders"
+msgstr "Todas las carpetas"
+
+#: includes/relabel.php:97
+msgid "Media Folders Lite is adding folder labels to your existing files in the background. In a few minutes the folder filter will show all of them."
+msgstr "Media Folders Lite está añadiendo etiquetas de carpeta a tus archivos existentes en segundo plano. En unos minutos el filtro de carpetas los mostrará todos."
+
+#: includes/select.php:87
+msgid "Folders"
+msgstr "Carpetas"
+
+#: includes/select.php:88
+msgid "Search folders"
+msgstr "Buscar carpetas"
+
+#: includes/select.php:89
+msgid "No folders match your search."
+msgstr "Ninguna carpeta coincide con la búsqueda."
+
+#: includes/select.php:90
+msgid "New folder"
+msgstr "Nueva carpeta"
+
+#: includes/select.php:91
+msgid "Inside"
+msgstr "Dentro de"
+
+#: includes/select.php:92
+msgid "Main uploads folder"
+msgstr "Carpeta principal de subidas"
+
+#: includes/select.php:93
+msgid "Name"
+msgstr "Nombre"
+
+#: includes/select.php:94
+msgid "Create folder"
+msgstr "Crear carpeta"
+
+#: includes/select.php:95
+msgid "Creating..."
+msgstr "Creando..."
+
+#: includes/select.php:96
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: includes/select.php:98
+msgid "Folder created and selected."
+msgstr "Carpeta creada y seleccionada."
+
+#: includes/select.php:99
+msgid "That folder already existed. It is now selected."
+msgstr "Esa carpeta ya existía. Ahora está seleccionada."
+
+#: includes/select.php:100
+msgid "The folder could not be created."
+msgstr "No se pudo crear la carpeta."

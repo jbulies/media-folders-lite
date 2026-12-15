@@ -10,14 +10,16 @@
 
 				createFilters: function () {
 					let filters = {};
-					// Formats the 'terms' we've included via wp_localize_script().
-					_.each( item.data || {}, function ( value, index ) {
+					// The options from wp_localize_script(), already in tree order with their indent.
+					_.each( item.data || [], function ( option, index ) {
 						filters[index] = {
-							text: value.name,
+							// Inserted as HTML by WordPress: filter.php sends it escaped.
+							text: option.text,
 							props: {
 								// Key needs to be the WP_Query var for the taxonomy.
-								[slug]: value.slug
-							}
+								[slug]: option.value
+							},
+							priority: 20 + index
 						};
 					} );
 					filters.all = {

@@ -1,5 +1,5 @@
 # Copyright (C) 2026 jbulies
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T16:00:31+00:00\n"
-"Project-Id-Version: Media Folders Lite 1.2.0\n"
+"POT-Creation-Date: 2026-12-15T02:13:50+00:00\n"
+"Project-Id-Version: Media Folders Lite 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/media-folders-lite\n"
 "X-Domain: media-folders-lite\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -30,7 +30,7 @@ msgid "jbulies"
 msgstr ""
 
 #: includes/build.php:26
-#: includes/select.php:70
+#: includes/select.php:85
 msgid "Folder"
 msgstr ""
 
@@ -74,28 +74,141 @@ msgstr ""
 msgid "People/Smiling"
 msgstr ""
 
+#: includes/build.php:178
+#: includes/build.php:180
+msgid "Select the folder"
+msgstr ""
+
+#: includes/build.php:182
+#: includes/filter.php:82
+#: includes/relabel.php:204
+#: includes/select.php:86
+#: includes/taxonomy.php:86
+#: media-folders.php:178
+#: media-folders.php:188
+msgid "- Default"
+msgstr ""
+
+#: includes/create.php:16
+msgid "Administrators"
+msgstr ""
+
+#: includes/create.php:17
+msgid "Editors and administrators"
+msgstr ""
+
+#: includes/create.php:18
+msgid "Anyone who can upload files"
+msgstr ""
+
+#: includes/create.php:68
+#: includes/create.php:89
+msgid "Who can create folders"
+msgstr ""
+
+#: includes/create.php:98
+msgid "They create folders with \"New folder\" in the folder selector, wherever files are uploaded. New folders are added to the list above."
+msgstr ""
+
 #. translators: %s: plugin author name
-#: includes/build.php:161
+#: includes/create.php:105
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: includes/build.php:185
-#: includes/build.php:187
-msgid "Select the folder"
+#: includes/create.php:145
+msgid "The folder chosen in \"Inside\" is no longer in the list. Reload the page and try again."
 msgstr ""
 
-#: includes/build.php:189
-#: includes/select.php:71
-#: includes/taxonomy.php:49
-#: includes/taxonomy.php:93
-msgid "- Default"
+#: includes/create.php:149
+#: includes/select.php:97
+msgid "The name cannot contain slashes. Choose where the folder goes in \"Inside\"."
 msgstr ""
 
-#: includes/filter.php:32
+#: includes/create.php:155
+msgid "Write a valid folder name."
+msgstr ""
+
+#: includes/create.php:161
+msgid "The folder path is too long. Use a shorter name."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/create.php:192
+#, php-format
+msgid "There is already a folder called \"%s\"."
+msgstr ""
+
+#: includes/create.php:197
+msgid "The server did not allow creating the folder. Check the permissions of the uploads folder."
+msgstr ""
+
+#: includes/create.php:211
+msgid "The folder was created on the server but could not be added to the list."
+msgstr ""
+
+#: includes/filter.php:316
+#: includes/filter.php:347
+msgid "Filter by folder"
+msgstr ""
+
+#: includes/filter.php:318
+#: includes/filter.php:346
 msgid "All folders"
 msgstr ""
 
-#: includes/filter.php:33
-msgid "Filter by folder"
+#: includes/relabel.php:97
+msgid "Media Folders Lite is adding folder labels to your existing files in the background. In a few minutes the folder filter will show all of them."
+msgstr ""
+
+#: includes/select.php:87
+msgid "Folders"
+msgstr ""
+
+#: includes/select.php:88
+msgid "Search folders"
+msgstr ""
+
+#: includes/select.php:89
+msgid "No folders match your search."
+msgstr ""
+
+#: includes/select.php:90
+msgid "New folder"
+msgstr ""
+
+#: includes/select.php:91
+msgid "Inside"
+msgstr ""
+
+#: includes/select.php:92
+msgid "Main uploads folder"
+msgstr ""
+
+#: includes/select.php:93
+msgid "Name"
+msgstr ""
+
+#: includes/select.php:94
+msgid "Create folder"
+msgstr ""
+
+#: includes/select.php:95
+msgid "Creating..."
+msgstr ""
+
+#: includes/select.php:96
+msgid "Cancel"
+msgstr ""
+
+#: includes/select.php:98
+msgid "Folder created and selected."
+msgstr ""
+
+#: includes/select.php:99
+msgid "That folder already existed. It is now selected."
+msgstr ""
+
+#: includes/select.php:100
+msgid "The folder could not be created."
 msgstr ""

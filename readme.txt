@@ -4,7 +4,7 @@ Tags: media, folders, upload, media library, upload directory
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,11 +18,14 @@ That makes them easy to find when you browse your site over FTP or your hosting 
 
 = Features =
 
-* Define your folders (and subfolders) in **Settings > Media**. They are created on the server automatically.
-* Choose the folder right where you upload: below the upload button in **Media > Add New**, in the **Upload files** tab of the media window, and inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text).
+* Choose the folder right where you upload: in **Media > Add New**, in the **Upload files** tab of the media window, and inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text).
+* Your folders appear as a **tree**, with subfolders inside their folders. With many folders, a search box finds them by name, with or without accents. It works with the keyboard and screen readers.
+* **Create folders where you upload** with **New folder**: write a name, choose which folder it goes inside, and it is created on the server and selected. Choose who can do it in **Settings > Media**: administrators (default), editors, or anyone who can upload files.
+* Or write all your folders at once in **Settings > Media**, one per line. They are created on the server automatically.
 * The last folder you chose is remembered for your user and preselected everywhere, on any device.
 * The original file and all its generated image sizes are stored together in the chosen folder.
-* Filter attachments by folder in the Media Library (grid and list views) and in the media window, and see each file's folder in the list view.
+* **Filter the Media Library by folder** (grid and list views) and in the media window. The filter shows your folders as a tree with the number of files, and a folder shows the files of its subfolders too. The list view also has a *Folder* column.
+* Files uploaded before you installed the plugin, or while it was inactive, get their folder label automatically, in the background.
 * Works with uploads from the Media Library, the block editor and the REST API, including the client-side media processing introduced in WordPress 7.1.
 
 = What it does not do =
@@ -35,17 +38,25 @@ That makes them easy to find when you browse your site over FTP or your hosting 
 
 1. Upload the plugin files to the **/wp-content/plugins/media-folders-lite** folder, or install the plugin through the WordPress plugins screen directly.
 1. Activate the plugin through the **Plugins** screen in WordPress.
-1. Use the **Settings > Media** screen to set up your folders, one per line.
+1. Create your folders with **New folder** in the folder selector, or write them in **Settings > Media**, one per line.
 
 == Frequently Asked Questions ==
 
 = Can I create subfolders? =
 
-Yes. Write the path with a slash, for example `People/Smiling`. Each line is one folder.
+Yes, as many levels as you need. With **New folder**, choose the folder it goes inside in *Inside*. In **Settings > Media**, write the path with a slash, for example `People/Smiling`.
+
+= Who can create folders? =
+
+By default, only administrators. In **Settings > Media** you can let editors, or anyone who can upload files, create folders with **New folder**. Only administrators can rename or remove folders, in **Settings > Media**.
 
 = Can I filter my attachments by folders? =
 
-Yes, in the Media Library (grid and list views) and in the media window of the editor. The list view also shows the folder of each file in its own column.
+Yes, in the Media Library (grid and list views) and in the media window of the editor. Choosing a folder also shows the files of its subfolders. The list view also shows the folder of each file in its own column.
+
+= I installed the plugin on a site with files. Can I filter them? =
+
+Yes. They get the *- Default* label in the background, a few minutes after you activate the plugin. Files that are already in one of your folders get the label of that folder.
 
 = Can I move my attachments? =
 
@@ -61,14 +72,24 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 
 == Screenshots ==
 
-1. Folder selector inside the Image block of the block editor, right below the Upload and Media Library buttons.
-2. Folder selector in the Upload files tab of the media window.
+1. Folder selector inside the Image block of the block editor: your folders as a tree.
+2. New folder in the Upload files tab of the media window: choose where it goes and see its real path.
 3. Folder selector in Media > Add New.
-4. Media Library grid filtered by folder.
-5. Media Library list view with the folder filter and the Folder column.
-6. Your folders, one per line, in Settings > Media.
+4. Media Library grid filtered by folder: the Flowers folder also shows its Close-ups subfolder.
+5. Media Library list view with the folder filter, the number of files and the Folder column.
+6. Settings > Media: your folders, one per line, and who can create folders.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: the folder selector shows your folders as a tree, with search (from 8 folders), keyboard navigation and screen reader support.
+* New: create folders right where you upload with "New folder", inside any folder, as many levels deep as you need.
+* New: "Who can create folders" setting in Settings > Media: administrators (default), editors and administrators, or anyone who can upload files.
+* New: parent folders can be chosen too. With "Docs/Minutes/2026" in your list, you can also upload to "Docs" and "Docs/Minutes".
+* New: the folder filter shows your folders as a tree with the number of files, and choosing a folder also shows the files of its subfolders.
+* New: files uploaded before installing the plugin, while it was inactive, or before deleting and installing it again get their folder label automatically, in the background.
+* Spanish translation now uses the same words as the translations of WordPress.org ("- Por defecto", "carpeta").
+* Tested with WordPress 6.0 and 7.2.
 
 = 1.2.0 =
 * New: the folder selector is now inside the media blocks of the block editor (Image, Gallery, Video, Audio, File, Cover, Media & Text), right below the Upload and Media Library buttons.
@@ -112,6 +133,9 @@ Letters (including accents), numbers, spaces, dashes and slashes for subfolders.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Your folders as a tree, a "New folder" button where you upload, and a folder filter that includes subfolders.
 
 = 1.2.0 =
 The folder selector is now inside the media blocks of the editor and the last folder chosen is remembered for your user.

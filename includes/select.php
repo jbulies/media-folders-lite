@@ -57,6 +57,9 @@ class MediaFoldersSelect {
 			MEDIAFOLDERS_VERSION,
 			true
 		);
+
+		// Styles of the folder picker that select.js shows in place of the plain select.
+		wp_register_style( 'mediafolders-picker', MEDIAFOLDERS_PLUGIN_URL . 'assets/css/picker.css', [], MEDIAFOLDERS_VERSION );
 	}
 
 	public function mediafolders_enqueue_script() {
@@ -65,13 +68,36 @@ class MediaFoldersSelect {
 		}
 
 		wp_enqueue_script( 'mediafolders-select' );
+		wp_enqueue_style( 'mediafolders-picker' );
+
+		// Where the uploads folder is, as shown in the "New folder" form (wp-content/uploads).
+		$upload  = wp_upload_dir( null, false );
+		$basedir = wp_normalize_path( $upload['basedir'] );
+		$root    = wp_normalize_path( untrailingslashit( ABSPATH ) ) . '/';
+		$uploads = 0 === strpos( $basedir, $root ) ? substr( $basedir, strlen( $root ) ) : wp_basename( $basedir );
 
 		$data = [
-			'folders' => mediafolders_get_folders(),
-			'current' => mediafolders_get_last_folder(),
-			'labels'  => [
-				'folder'  => __( 'Folder', 'media-folders-lite' ),
-				'default' => __( '- Default', 'media-folders-lite' ),
+			'folders'   => mediafolders_get_upload_folders(),
+			'current'   => mediafolders_get_last_folder(),
+			'canCreate' => mediafolders_current_user_can_create(),
+			'uploads'   => $uploads,
+			'labels'    => [
+				'folder'        => __( 'Folder', 'media-folders-lite' ),
+				'default'       => __( '- Default', 'media-folders-lite' ),
+				'folders'       => __( 'Folders', 'media-folders-lite' ),
+				'search'        => __( 'Search folders', 'media-folders-lite' ),
+				'noResults'     => __( 'No folders match your search.', 'media-folders-lite' ),
+				'newFolder'     => __( 'New folder', 'media-folders-lite' ),
+				'inside'        => __( 'Inside', 'media-folders-lite' ),
+				'uploadsRoot'   => __( 'Main uploads folder', 'media-folders-lite' ),
+				'name'          => __( 'Name', 'media-folders-lite' ),
+				'create'        => __( 'Create folder', 'media-folders-lite' ),
+				'creating'      => __( 'Creating...', 'media-folders-lite' ),
+				'cancel'        => __( 'Cancel', 'media-folders-lite' ),
+				'noSlash'       => __( 'The name cannot contain slashes. Choose where the folder goes in "Inside".', 'media-folders-lite' ),
+				'created'       => __( 'Folder created and selected.', 'media-folders-lite' ),
+				'existed'       => __( 'That folder already existed. It is now selected.', 'media-folders-lite' ),
+				'createError'   => __( 'The folder could not be created.', 'media-folders-lite' ),
 			],
 		];
 
@@ -88,6 +114,7 @@ class MediaFoldersSelect {
 		}
 
 		wp_enqueue_style( 'mediafolders-editor', MEDIAFOLDERS_PLUGIN_URL . 'assets/css/editor.css', [], MEDIAFOLDERS_VERSION );
+		wp_enqueue_style( 'mediafolders-picker' );
 	}
 
 	// Media > Add New uses its own uploader, without the media modal.

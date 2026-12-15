@@ -3,7 +3,7 @@
  * @wordpress-plugin
  * Plugin Name:       Media Folders Lite
  * Description:       Upload files to real custom folders in the WordPress uploads directory and filter the Media Library by folder.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            jbulies
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'MEDIAFOLDERS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'MEDIAFOLDERS_PLUGIN_DIR', __DIR__ );
 define( 'MEDIAFOLDERS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'MEDIAFOLDERS_VERSION', '1.2.0' );
+define( 'MEDIAFOLDERS_VERSION', '1.3.0' );
 
 /**
  * Returns the folders defined in Settings > Media, one per line.
@@ -33,7 +33,40 @@ function mediafolders_get_folders() {
 }
 
 /**
- * Returns a folder only if it is one of the folders defined in Settings > Media.
+ * Returns the folders files can be uploaded to: the folders defined in Settings > Media and
+ * all their parent folders.
+ *
+ * Saving "Docs/Minutes/2026" creates "Docs" and "Docs/Minutes" on the server too, so they can
+ * be chosen as well. Each parent goes right before its first subfolder. Paths with empty, "."
+ * or ".." parts (lists saved by old versions, before the list was cleaned) are left out.
+ *
+ * @return string[] Folder paths relative to the uploads directory.
+ */
+function mediafolders_get_upload_folders() {
+	$folders = [];
+
+	foreach ( mediafolders_get_folders() as $folder ) {
+		$segments = explode( '/', $folder );
+
+		if ( array_intersect( $segments, [ '', '.', '..' ] ) ) {
+			continue;
+		}
+
+		$path = '';
+		foreach ( $segments as $segment ) {
+			$path = '' === $path ? $segment : $path . '/' . $segment;
+
+			if ( ! in_array( $path, $folders, true ) ) {
+				$folders[] = $path;
+			}
+		}
+	}
+
+	return $folders;
+}
+
+/**
+ * Returns a folder only if files can be uploaded to it (see mediafolders_get_upload_folders()).
  *
  * @param mixed $folder Folder received from a request or read from the database.
  * @return string Folder path, or an empty string for the default upload path.
@@ -41,7 +74,7 @@ function mediafolders_get_folders() {
 function mediafolders_validate_folder( $folder ) {
 	$folder = is_string( $folder ) ? sanitize_text_field( $folder ) : '';
 
-	if ( '' === $folder || ! in_array( $folder, mediafolders_get_folders(), true ) ) {
+	if ( '' === $folder || ! in_array( $folder, mediafolders_get_upload_folders(), true ) ) {
 		return '';
 	}
 
@@ -131,6 +164,32 @@ function mediafolders_get_term_id( $name, $create = true ) {
 	return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
 }
 
+/**
+ * Returns the folder label of a file, from the place where it is actually stored: its folder
+ * if files can be uploaded to it, otherwise the "- Default" label.
+ *
+ * @param int $post_id Attachment ID.
+ * @return string Folder path, or the translated "- Default" label.
+ */
+function mediafolders_attachment_label( $post_id ) {
+	$file   = (string) get_post_meta( $post_id, '_wp_attached_file', true );
+	$folder = '' !== $file ? dirname( $file ) : '';
+
+	return in_array( $folder, mediafolders_get_upload_folders(), true ) ? $folder : __( '- Default', 'media-folders-lite' );
+}
+
+/**
+ * Whether a label name is the "- Default" label: untranslated, in the language of the site, or
+ * "- Predeterminado", the Spanish translation bundled with the plugin until 1.2.0 (since 1.3.0 it
+ * is "- Por defecto", as in the translations of WordPress.org).
+ *
+ * @param string $name Label name.
+ * @return bool
+ */
+function mediafolders_is_default_label( $name ) {
+	return in_array( $name, [ '- Default', '- Predeterminado', __( '- Default', 'media-folders-lite' ) ], true );
+}
+
 // Load the translations bundled with the plugin (language packs from WordPress.org take priority).
 function mediafolders_languages() {
 	load_plugin_textdomain( 'media-folders-lite', false, dirname( MEDIAFOLDERS_PLUGIN_BASENAME ) . '/languages' );
@@ -141,5 +200,14 @@ add_action( 'init', 'mediafolders_languages' );
 function mediafolders_activation() {
 	set_transient( 'mediafolders_admin_notice', true, 5 );
 	add_option( 'mediafolders_option', '' );
+
+	// Label the files uploaded while the plugin was not active (or before it was installed).
+	MediaFoldersRelabel::mediafolders_start();
 }
 register_activation_hook( __FILE__, 'mediafolders_activation' );
+
+// Tasks after deactivation: no labeling left scheduled (it starts again on activation).
+function mediafolders_deactivation() {
+	wp_clear_scheduled_hook( MediaFoldersRelabel::HOOK );
+}
+register_deactivation_hook( __FILE__, 'mediafolders_deactivation' );

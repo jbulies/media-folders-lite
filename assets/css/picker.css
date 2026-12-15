@@ -1,0 +1,423 @@
+/*
+ * Folder picker (select.js): Media > Add New, the "Upload files" tab of the media window and the
+ * media blocks of the block editor. Inside the editor canvas the theme styles apply too, so lists,
+ * buttons and fields are reset here.
+ */
+.mediafolders-picker {
+	/* select.js shows the picker only once this property is applied. */
+	--mediafolders-picker: 1;
+	--mediafolders-accent: var(--wp-admin-theme-color, #2271b1);
+	--mediafolders-border: #949494;
+	--mediafolders-text: #1e1e1e;
+	--mediafolders-muted: #757575;
+	--mediafolders-row: 36px;
+	display: inline-block;
+	box-sizing: border-box;
+	width: 22rem;
+	max-width: 100%;
+	margin: 0;
+	vertical-align: top;
+	text-align: start;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--mediafolders-text);
+}
+
+.mediafolders-picker[hidden],
+.mediafolders-picker [hidden] {
+	display: none !important;
+}
+
+.mediafolders-picker *,
+.mediafolders-picker *::before,
+.mediafolders-picker *::after {
+	box-sizing: border-box;
+}
+
+.mediafolders-picker-host {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.mediafolders-picker .mediafolders-picker__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.mediafolders-picker svg {
+	display: block;
+	flex: none;
+	fill: none;
+}
+
+/* Button that shows the current folder and opens the panel. */
+.mediafolders-picker .mediafolders-picker__toggle {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	height: 40px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 8px;
+	border: 1px solid var(--mediafolders-border);
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--mediafolders-text);
+	font: inherit;
+	font-size: 13px;
+	letter-spacing: normal;
+	text-align: start;
+	text-transform: none;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.mediafolders-picker .mediafolders-picker__toggle:hover {
+	border-color: var(--mediafolders-text);
+}
+
+.mediafolders-picker .mediafolders-picker__toggle:focus {
+	outline: none;
+}
+
+.mediafolders-picker .mediafolders-picker__toggle:focus-visible {
+	border-color: var(--mediafolders-accent);
+	box-shadow: 0 0 0 1px var(--mediafolders-accent);
+	outline: 2px solid transparent;
+}
+
+.mediafolders-picker .mediafolders-picker__current {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mediafolders-picker .mediafolders-picker__icon {
+	display: flex;
+	flex: none;
+	color: var(--mediafolders-muted);
+}
+
+.mediafolders-picker .mediafolders-picker__chevron {
+	display: flex;
+	flex: none;
+}
+
+.mediafolders-picker.is-open .mediafolders-picker__chevron {
+	transform: rotate(180deg);
+}
+
+/* Panel: opens below the button, inside the page (it pushes the content down, it does not float). */
+.mediafolders-picker .mediafolders-picker__panel {
+	margin: 4px 0 0;
+	padding: 0;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
+
+.mediafolders-picker .mediafolders-picker__search {
+	display: block;
+	width: calc(100% - 16px);
+	height: 32px;
+	min-height: 0;
+	margin: 8px;
+	padding: 0 8px;
+	border: 1px solid var(--mediafolders-border);
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--mediafolders-text);
+	font: inherit;
+	font-size: 13px;
+}
+
+.mediafolders-picker .mediafolders-picker__search:focus {
+	border-color: var(--mediafolders-accent);
+	box-shadow: 0 0 0 1px var(--mediafolders-accent);
+	outline: 2px solid transparent;
+}
+
+.mediafolders-picker .mediafolders-picker__tree {
+	max-height: calc(var(--mediafolders-row) * 8 + 8px);
+	margin: 0;
+	padding: 4px 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	list-style: none;
+}
+
+.mediafolders-picker .mediafolders-picker__search + .mediafolders-picker__tree {
+	padding-top: 0;
+}
+
+.mediafolders-picker .mediafolders-picker__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: var(--mediafolders-row);
+	margin: 0;
+	padding: 0 8px 0 calc(4px + var(--mediafolders-level, 0) * 20px);
+	padding-inline-start: calc(4px + var(--mediafolders-level, 0) * 20px);
+	padding-inline-end: 8px;
+	list-style: none;
+	color: var(--mediafolders-text);
+	cursor: pointer;
+	user-select: none;
+}
+
+.mediafolders-picker .mediafolders-picker__item::before,
+.mediafolders-picker .mediafolders-picker__item::marker {
+	content: none;
+}
+
+.mediafolders-picker .mediafolders-picker__item:hover {
+	background: #f0f0f0;
+}
+
+.mediafolders-picker .mediafolders-picker__item:focus {
+	outline: none;
+}
+
+.mediafolders-picker .mediafolders-picker__item:focus-visible {
+	outline: 2px solid var(--mediafolders-accent);
+	outline-offset: -2px;
+}
+
+.mediafolders-picker .mediafolders-picker__item[aria-selected="true"] {
+	color: var(--mediafolders-accent);
+	font-weight: 600;
+}
+
+.mediafolders-picker .mediafolders-picker__item[aria-selected="true"] .mediafolders-picker__icon {
+	color: var(--mediafolders-accent);
+}
+
+/* While searching: a parent shown only to place a match. */
+.mediafolders-picker .mediafolders-picker__item.is-context {
+	color: var(--mediafolders-muted);
+}
+
+.mediafolders-picker .mediafolders-picker__twisty {
+	display: flex;
+	flex: none;
+	width: 18px;
+	height: 18px;
+	color: var(--mediafolders-muted);
+}
+
+.mediafolders-picker .mediafolders-picker__item[aria-expanded="false"] .mediafolders-picker__twisty {
+	transform: rotate(-90deg);
+}
+
+.mediafolders-picker:dir(rtl) .mediafolders-picker__item[aria-expanded="false"] .mediafolders-picker__twisty {
+	transform: rotate(90deg);
+}
+
+.mediafolders-picker .mediafolders-picker__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mediafolders-picker .mediafolders-picker__check {
+	display: flex;
+	flex: none;
+	width: 18px;
+}
+
+.mediafolders-picker .mediafolders-picker__empty {
+	margin: 0;
+	padding: 4px 12px 12px;
+	color: var(--mediafolders-muted);
+}
+
+/* "New folder": button at the bottom of the panel, and its form. */
+.mediafolders-picker .mediafolders-picker__footer {
+	border-top: 1px solid #f0f0f0;
+}
+
+.mediafolders-picker .mediafolders-picker__new {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: var(--mediafolders-row);
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--mediafolders-accent);
+	font: inherit;
+	letter-spacing: normal;
+	text-align: start;
+	text-transform: none;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.mediafolders-picker .mediafolders-picker__new:hover {
+	background: #f0f0f0;
+}
+
+.mediafolders-picker .mediafolders-picker__new:focus {
+	outline: none;
+}
+
+.mediafolders-picker .mediafolders-picker__new:focus-visible {
+	outline: 2px solid var(--mediafolders-accent);
+	outline-offset: -2px;
+}
+
+.mediafolders-picker .mediafolders-picker__status {
+	margin: 0;
+	padding: 0 12px 8px;
+	color: #007017;
+}
+
+.mediafolders-picker .mediafolders-picker__status:empty {
+	display: none;
+}
+
+.mediafolders-picker .mediafolders-picker__form {
+	padding: 8px 12px 12px;
+	border-top: 1px solid #f0f0f0;
+}
+
+.mediafolders-picker .mediafolders-picker__label {
+	display: block;
+	margin: 4px 0;
+	font-weight: 500;
+}
+
+.mediafolders-picker .mediafolders-picker__field {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 32px;
+	min-height: 0;
+	margin: 0 0 8px;
+	padding: 0 8px;
+	border: 1px solid var(--mediafolders-border);
+	border-radius: 2px;
+	background-color: #fff;
+	box-shadow: none;
+	color: var(--mediafolders-text);
+	font: inherit;
+	font-size: 13px;
+	line-height: normal;
+}
+
+.mediafolders-picker .mediafolders-picker__field:focus {
+	border-color: var(--mediafolders-accent);
+	box-shadow: 0 0 0 1px var(--mediafolders-accent);
+	outline: 2px solid transparent;
+}
+
+.mediafolders-picker .mediafolders-picker__preview {
+	margin: 0 0 8px;
+	color: var(--mediafolders-muted);
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.mediafolders-picker .mediafolders-picker__error {
+	margin: 0 0 8px;
+	color: #cc1818;
+}
+
+.mediafolders-picker .mediafolders-picker__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.mediafolders-picker .mediafolders-picker__button {
+	height: 32px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--mediafolders-accent);
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--mediafolders-accent);
+	font: inherit;
+	font-size: 13px;
+	letter-spacing: normal;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.mediafolders-picker .mediafolders-picker__button.is-primary {
+	background: var(--mediafolders-accent);
+	color: #fff;
+}
+
+.mediafolders-picker .mediafolders-picker__button:focus {
+	outline: none;
+}
+
+.mediafolders-picker .mediafolders-picker__button:focus-visible {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--mediafolders-accent);
+	outline: 2px solid transparent;
+}
+
+.mediafolders-picker .mediafolders-picker__button:disabled {
+	border-color: #dcdcde;
+	background: #f6f7f7;
+	color: #a7aaad;
+	cursor: default;
+}
+
+@media not (prefers-reduced-motion) {
+	.mediafolders-picker .mediafolders-picker__chevron,
+	.mediafolders-picker .mediafolders-picker__twisty {
+		transition: transform 0.1s linear;
+	}
+}
+
+/* Touch screens: bigger rows. */
+@media (max-width: 782px) {
+	.mediafolders-picker {
+		--mediafolders-row: 44px;
+		font-size: 14px;
+	}
+
+	.mediafolders-picker .mediafolders-picker__toggle,
+	.mediafolders-picker .mediafolders-picker__search,
+	.mediafolders-picker .mediafolders-picker__field {
+		font-size: 16px;
+	}
+
+	.mediafolders-picker .mediafolders-picker__field,
+	.mediafolders-picker .mediafolders-picker__button {
+		height: 40px;
+	}
+}
+
+/* Windows high contrast: keep the borders and the selected folder visible. */
+@media (forced-colors: active) {
+	.mediafolders-picker .mediafolders-picker__item[aria-selected="true"] {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+	}
+}

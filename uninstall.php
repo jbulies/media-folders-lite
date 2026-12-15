@@ -11,7 +11,11 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 function mediafolders_uninstall_site() {
 	delete_option( 'mediafolders_option' );
+	delete_option( 'mediafolders_creators' );
+	delete_option( 'mediafolders_relabel' );
 	delete_transient( 'mediafolders_admin_notice' );
+	delete_transient( 'mediafolders_relabel_lock' );
+	wp_clear_scheduled_hook( 'mediafolders_relabel' );
 
 	// The taxonomy is not registered while uninstalling, so register it to be able to delete its terms.
 	if ( ! taxonomy_exists( 'mediafolders-taxonomy' ) ) {

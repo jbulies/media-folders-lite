@@ -154,13 +154,6 @@ class MediaFoldersBuild {
 		</p>
 		<ul></ul>
 		<textarea id="mediafolders_option" name="mediafolders_option" class="regular-text ltr" rows="7"><?php echo esc_textarea( implode( "\n", mediafolders_get_folders() ) ); ?></textarea>
-		<ul></ul>
-		<p class="description">
-			<?php
-			/* translators: %s: plugin author name */
-			echo esc_html( sprintf( __( 'Developed by %s', 'media-folders-lite' ), 'jbulies' ) );
-			?>
-		</p>
 		<?php
 	}
 
@@ -178,7 +171,7 @@ class MediaFoldersBuild {
 			return;
 		}
 
-		$folders = mediafolders_get_folders();
+		$folders = mediafolders_get_upload_folders();
 		$current = mediafolders_get_last_folder();
 		?>
 		<h2 class="mediafolders-select-title">
